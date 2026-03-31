@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZONTE — Студия Путешествий</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   RESET & DESIGN TOKENS
+   ===================================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink:     #0E1117;
+  --ink2:    #1C2130;
+  --slate:   #3A4459;
+  --mist:    #8892A4;
+  --silver:  #C8D0DC;
+  --fog:     #EEF1F6;
+  --white:   #F8FAFC;
+  --accent:  #4F8EF7;
+  --accent2: #2563EB;
+  --teal:    #0FA37F;
+  --amber:   #E8A020;
+  --rose:    #E05260;
+  --radius:  6px;
+  --ease:    cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   TYPOGRAPHY HELPERS
+   ===================================================== */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   NAV
+   ===================================================== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 22px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s var(--ease), padding 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+#navbar.scrolled {
+  background: rgba(14, 17, 23, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 14px 64px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-btn {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent2);
+  padding: 11px 26px;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+  display: inline-block;
+}
+.nav-btn:hover { background: var(--accent); transform: translateY(-1px); }
+
+/* =====================================================
+   SECTION 1 — HERO
+   ===================================================== */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 140px 64px 80px;
+  gap: 60px;
+}
+
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 60% at 80% 30%, rgba(79,142,247,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 10% 70%, rgba(15,163,127,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 40% at 55% 85%, rgba(232,160,32,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Left column */
+.hero-left { position: relative; z-index: 2; }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 5.5vw, 82px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.08;
+  margin: 24px 0 26px;
+  letter-spacing: -1.5px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+.hero-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.5);
+  max-width: 440px;
+  margin-bottom: 44px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+.btn-primary {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ink);
+  background: #fff; padding: 15px 36px;
+  text-decoration: none; border-radius: var(--radius);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+.btn-outline {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  padding: 14px 30px;
+  text-decoration: none; border-radius: var(--radius);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 60px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700; color: #fff;
+  display: block; line-height: 1; margin-bottom: 6px;
+}
+.stat-num span { color: var(--accent); }
+.stat-label {
+  font-size: 10px; font-weight: 400; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--mist);
+}
+
+/* Right — card stack */
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.hero-card-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.hero-card {
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  min-height: 200px;
+  background: var(--ink2);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.35s var(--ease);
+}
+.hero-card:hover { transform: translateY(-4px); }
+.hero-card.tall { min-height: 300px; }
+
+.hc-bg {
+  position: absolute; inset: 0;
+}
+.bg-japan  { background: linear-gradient(145deg,#1a2a3a,#2d1a3a,#1a1a2a); }
+.bg-africa { background: linear-gradient(145deg,#2a1a0a,#3a2a0a,#1a2a1a); }
+.bg-nordic { background: linear-gradient(145deg,#0a1a2a,#1a0a2a,#0a0a1a); }
+
+.hc-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,17,23,0.85) 0%, transparent 60%);
+  z-index: 1;
+}
+.hc-art {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.45;
+}
+.hc-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 18px 20px; z-index: 2;
+}
+.hc-region {
+  font-size: 9px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 4px; display: block;
+}
+.hc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2;
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 5;
+}
+.hero-scroll span {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.scroll-dot {
+  width: 1.5px; height: 44px;
+  background: linear-gradient(to bottom, rgba(79,142,247,0.8), transparent);
+  border-radius: 2px;
+  animation: pulse-line 2s ease-in-out infinite;
+}
+@keyframes pulse-line {
+  0%,100% { opacity:1; transform:scaleY(1); }
+  50%      { opacity:0.3; transform:scaleY(0.5); }
+}
+
+/* =====================================================
+   SECTION 2 — DESTINATIONS
+   ===================================================== */
+#destinations {
+  padding: 120px 64px;
+  background: var(--fog);
+}
+
+.sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.sec-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-top: 14px;
+  line-height: 1.1;
+}
+.sec-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+.all-link {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent);
+  transition: opacity 0.3s;
+}
+.all-link:hover { opacity: 0.65; }
+.all-link::after { content: '→'; }
+
+/* Bento grid */
+.dest-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 16px;
+}
+.dest-tile {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: var(--ink2);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.dest-tile:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(14,17,23,0.2); }
+
+.dest-tile:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+.dest-tile:nth-child(2) { grid-column: span 7; }
+.dest-tile:nth-child(3) { grid-column: span 3; }
+.dest-tile:nth-child(4) { grid-column: span 4; }
+
+.tile-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.5s ease;
+}
+.dest-tile:hover .tile-bg { transform: scale(1.04); }
+
+.tile-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,17,23,0.88) 0%, rgba(14,17,23,0.25) 55%, transparent 100%);
+}
+.tbg-1 { background: linear-gradient(145deg,#0d1f30,#1a0d2e,#0d0d1a); }
+.tbg-2 { background: linear-gradient(145deg,#1f0d0d,#2e1a0d,#1a200d); }
+.tbg-3 { background: linear-gradient(145deg,#0d1a0d,#1a2e1a,#0d201a); }
+.tbg-4 { background: linear-gradient(145deg,#1a0d1f,#0d1f2e,#0a0a1a); }
+
+.tile-badge {
+  position: absolute; top: 18px; left: 18px;
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 9px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; z-index: 2;
+}
+.badge-hot  { background: var(--rose);  color: #fff; }
+.badge-new  { background: var(--teal);  color: #fff; }
+.badge-top  { background: var(--amber); color: var(--ink); }
+
+.tile-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 24px; z-index: 2;
+}
+.tile-region {
+  font-size: 10px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 6px; display: block;
+}
+.tile-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; color: #fff;
+  margin-bottom: 10px; line-height: 1.15;
+}
+.dest-tile:nth-child(1) .tile-name { font-size: 34px; }
+.dest-tile:nth-child(2) .tile-name { font-size: 26px; }
+.dest-tile:nth-child(3) .tile-name,
+.dest-tile:nth-child(4) .tile-name { font-size: 20px; }
+
+.tile-meta {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; color: rgba(255,255,255,0.4);
+}
+.tile-price { color: var(--amber); font-weight: 500; }
+.tile-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+
+/* =====================================================
+   SECTION 3 — ABOUT
+   ===================================================== */
+#about {
+  padding: 130px 64px;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.about-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.07) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 100px;
+  align-items: center;
+  position: relative; z-index: 2;
+}
+
+/* Metrics grid */
+.about-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.metric-cell {
+  background: var(--ink2);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.35s var(--ease);
+}
+.metric-cell:hover { background: #222a3e; }
+.metric-cell::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 0.35s var(--ease);
+}
+.metric-cell:hover::before { transform: scaleY(1); }
+.metric-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 700; color: #fff;
+  line-height: 1; margin-bottom: 8px;
+}
+.metric-num sup { font-size: 22px; color: var(--accent); vertical-align: super; }
+.metric-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 1px; color: var(--mist);
+}
+
+/* Text column */
+.about-text .eyebrow { margin-bottom: 22px; }
+.about-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  color: #fff; margin-bottom: 26px; letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.about-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+.about-lead {
+  font-size: 15px; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,0.45); margin-bottom: 44px;
+}
+
+.pillars { display: flex; flex-direction: column; }
+.pillar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: padding-left 0.3s var(--ease);
+  cursor: default;
+}
+.pillar:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+.pillar:hover { padding-left: 12px; }
+.pillar-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.3s var(--ease);
+}
+.pillar:hover .pillar-name { color: #fff; }
+.pillar-idx {
+  font-size: 10px; font-weight: 400;
+  letter-spacing: 2px; color: var(--accent);
+}
+
+/* =====================================================
+   SECTION 4 — SERVICES
+   ===================================================== */
+#services {
+  padding: 130px 64px;
+  background: var(--white);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+.svc-card {
+  padding: 44px 36px;
+  border: 1.5px solid var(--silver);
+  border-radius: 16px;
+  position: relative; overflow: hidden;
+  background: var(--white);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.svc-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(79,142,247,0.1);
+}
+.svc-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: var(--fog);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 28px; color: var(--accent);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.svc-card:hover .svc-icon { background: var(--accent); color: #fff; }
+.svc-num {
+  position: absolute; top: 30px; right: 30px;
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 700;
+  color: var(--fog); line-height: 1; pointer-events: none;
+  transition: color 0.3s var(--ease);
+  user-select: none;
+}
+.svc-card:hover .svc-num { color: rgba(79,142,247,0.06); }
+.svc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 14px; color: var(--ink);
+}
+.svc-desc {
+  font-size: 13px; font-weight: 300; line-height: 1.9;
+  color: var(--mist); margin-bottom: 28px;
+}
+.svc-link {
+  font-size: 10px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: gap 0.3s var(--ease);
+}
+.svc-link:hover { gap: 14px; }
+.svc-link::after { content: '→'; font-size: 14px; }
+
+/* =====================================================
+   SECTION 5 — TESTIMONIALS
+   ===================================================== */
+#testimonials {
+  padding: 130px 64px;
+  background: var(--fog);
+}
+
+.testi-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.testi-intro { padding-top: 56px; }
+.testi-intro .eyebrow { margin-bottom: 18px; }
+.testi-intro .sec-heading { font-size: clamp(28px, 3vw, 42px); margin-bottom: 22px; }
+.testi-intro p {
+  font-size: 14px; font-weight: 300; line-height: 1.9;
+  color: var(--mist); margin-bottom: 36px;
+}
+.rating-row {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--slate);
+}
+.stars-big { color: var(--amber); font-size: 20px; letter-spacing: 2px; }
+
+.testi-cards { display: flex; flex-direction: column; gap: 20px; }
+
+.testi-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px;
+  border: 1.5px solid var(--silver);
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.testi-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px rgba(79,142,247,0.08);
+}
+.testi-card.featured {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.testi-card.featured .testi-body { color: rgba(255,255,255,0.6); }
+.testi-card.featured .testi-name { color: #fff; }
+.testi-card.featured .testi-trip { color: var(--mist); }
+.testi-card.featured .tc-stars   { color: var(--amber); }
+.testi-card.featured .q-mark     { color: rgba(79,142,247,0.3); }
+
+.q-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; line-height: 0.7;
+  color: var(--silver); display: block; margin-bottom: 14px;
+  user-select: none;
+}
+.testi-body {
+  font-size: 14px; font-weight: 300; line-height: 1.85;
+  color: var(--slate); margin-bottom: 24px; font-style: italic;
+}
+.testi-footer-row { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.av-blue  { background: linear-gradient(135deg, #4F8EF7, #2563EB); }
+.av-teal  { background: linear-gradient(135deg, #0FA37F, #057A5A); }
+.av-amber { background: linear-gradient(135deg, #E8A020, #B87010); }
+
+.testi-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.testi-trip { font-size: 10px; letter-spacing: 1px; color: var(--mist); margin-top: 2px; }
+.tc-stars   { margin-left: auto; color: var(--amber); font-size: 13px; letter-spacing: 1px; }
+
+/* =====================================================
+   SECTION 6 — CTA / CONTACT
+   ===================================================== */
+#contact {
+  padding: 140px 64px;
+  background: var(--ink2);
+  position: relative; overflow: hidden;
+}
+.contact-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(79,142,247,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 10% 80%, rgba(15,163,127,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact-inner {
+  max-width: 680px; margin: 0 auto;
+  text-align: center; position: relative; z-index: 2;
+}
+/* Centered eyebrow — no left line, add right line */
+.eyebrow-center {
+  font-size: 11px; font-weight: 500; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent);
+  display: inline-flex; align-items: center; gap: 10px;
+  justify-content: center; margin-bottom: 24px;
+}
+.eyebrow-center::before,
+.eyebrow-center::after {
+  content: '';
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--accent); border-radius: 2px; flex-shrink: 0;
+}
+
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700; color: #fff;
+  margin-bottom: 20px; letter-spacing: -1px; line-height: 1.1;
+}
+.cta-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+.cta-sub {
+  font-size: 14px; font-weight: 300; line-height: 1.85;
+  color: rgba(255,255,255,0.4); margin-bottom: 48px;
+}
+
+.cta-form {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto 16px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  transition: border-color 0.3s var(--ease);
+}
+.cta-form:focus-within { border-color: var(--accent); }
+
+.cta-input {
+  flex: 1; min-width: 0;
+  background: rgba(255,255,255,0.05);
+  border: none; outline: none;
+  color: #fff;
+  padding: 17px 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 300; letter-spacing: 0.3px;
+}
+.cta-input::placeholder { color: rgba(255,255,255,0.25); }
+
+.cta-btn {
+  background: var(--accent2); color: #fff;
+  border: none; padding: 17px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.3s var(--ease);
+}
+.cta-btn:hover { background: var(--accent); }
+.cta-btn:disabled { background: var(--teal); cursor: default; }
+
+.cta-note {
+  font-size: 10px; letter-spacing: 1px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Success message */
+.cta-success {
+  display: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--teal);
+  margin-top: 16px; font-style: italic;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  background: var(--ink);
+  padding: 44px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  letter-spacing: 2px; color: #fff; text-decoration: none;
+}
+.footer-logo span { color: var(--accent); }
+
+.footer-nav {
+  display: flex; gap: 32px; list-style: none;
+  flex-wrap: wrap; justify-content: center;
+}
+.footer-nav a {
+  font-size: 10px; font-weight: 400; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3); text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.footer-nav a:hover { color: rgba(255,255,255,0.7); }
+
+.footer-copy { font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.18); }
+
+/* =====================================================
+   SCROLL REVEAL
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+.d5 { transition-delay: 0.5s; }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1100px) {
+  #hero           { grid-template-columns: 1fr; gap: 0; padding: 120px 40px 80px; }
+  .hero-right     { display: none; }
+  .about-inner    { grid-template-columns: 1fr; gap: 56px; }
+  .testi-layout   { grid-template-columns: 1fr; gap: 36px; }
+  .testi-intro    { padding-top: 0; }
+  .dest-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .dest-tile:nth-child(1) { grid-column: span 2; grid-row: span 1; min-height: 260px; }
+  .dest-tile:nth-child(2) { grid-column: span 2; }
+  .dest-tile:nth-child(3),
+  .dest-tile:nth-child(4) { grid-column: span 1; min-height: 220px; }
+}
+
+@media (max-width: 768px) {
+  #navbar         { padding: 18px 24px; }
+  #navbar.scrolled{ padding: 12px 24px; }
+  .nav-links, .nav-btn { display: none; }
+  #hero           { padding: 100px 24px 64px; }
+  #destinations, #about, #services, #testimonials, #contact { padding: 72px 24px; }
+  .sec-header     { flex-direction: column; align-items: flex-start; }
+  .services-grid  { grid-template-columns: 1fr; }
+  .about-metrics  { grid-template-columns: 1fr 1fr; }
+  .dest-bento     { grid-template-columns: 1fr; }
+  .dest-tile:nth-child(1),
+  .dest-tile:nth-child(2),
+  .dest-tile:nth-child(3),
+  .dest-tile:nth-child(4) { grid-column: span 1; grid-row: span 1; min-height: 220px; }
+  footer          { flex-direction: column; align-items: center; text-align: center; padding: 32px 24px; }
+  .footer-nav     { justify-content: center; }
+  .hero-stats     { gap: 20px; }
+  .cta-form       {
+    flex-direction: column;
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+  .cta-input {
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .cta-btn { border-radius: var(--radius); width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================
+     NAVIGATION
+     =================================================== -->
+<nav id="navbar" role="navigation" aria-label="Главное меню">
+  <a href="#hero" class="nav-logo">HORIZ<span>O</span>NTE</a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Направления</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#testimonials">Отзывы</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Консультация</a>
+</nav>
+
+<!-- ===================================================
+     SECTION 1 — HERO
+     =================================================== -->
+<section id="hero" aria-label="Главный баннер">
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="hero-grid"  aria-hidden="true"></div>
+
+  <!-- Left column -->
+  <div class="hero-left">
+    <p class="eyebrow">Студия путешествий</p>
+    <h1 class="hero-title">Мир без<br><em>горизонта</em></h1>
+    <p class="hero-desc">
+      Мы создаём путешествия, которые меняют взгляд на жизнь. Каждый маршрут — уникальная история, написанная лично для вас.
+    </p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Открыть маршруты</a>
+      <a href="#about" class="btn-outline">Узнать о нас</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">12<span>+</span></span>
+        <span class="stat-label">Лет опыта</span>
+      </div>
+      <div>
+        <span class="stat-num">68</span>
+        <span class="stat-label">Стран</span>
+      </div>
+      <div>
+        <span class="stat-num">4200</span>
+        <span class="stat-label">Путешественников</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column — decorative cards (hidden on mobile) -->
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-card-stack">
+      <!-- Japan card -->
+      <div class="hero-card tall">
+        <div class="hc-bg bg-japan"></div>
+        <div class="hc-art">
+          <svg viewBox="0 0 160 280" width="140" height="250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="fujiG" cx="50%" cy="40%" r="45%">
+                <stop offset="0%" stop-color="white" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#aac4e8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <polygon points="80,10 140,90 20,90" fill="url(#fujiG)" opacity="0.75"/>
+            <polygon points="80,10 112,58 48,58" fill="white" opacity="0.55"/>
+            <rect x="24" y="120" width="8" height="130" fill="#4F8EF7" opacity="0.6"/>
+            <rect x="128" y="120" width="8" height="130" fill="#4F8EF7" opacity="0.6"/>
+            <rect x="12" y="103" width="136" height="12" rx="2" fill="#4F8EF7" opacity="0.6"/>
+            <rect x="22" y="88" width="116" height="10" rx="2" fill="#4F8EF7" opacity="0.5"/>
+            <circle cx="50" cy="108" r="16" fill="#e87a9a" opacity="0.45"/>
+            <circle cx="110" cy="104" r="12" fill="#e87a9a" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <span class="hc-region">Азия · Япония</span>
+          <div class="hc-name">Киото</div>
+        </div>
+      </div>
+      <!-- Africa card -->
+      <div class="hero-card tall">
+        <div class="hc-bg bg-africa"></div>
+        <div class="hc-art">
+          <svg viewBox="0 0 160 280" width="140" height="250" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="128" cy="44" r="22" fill="#E8A020" opacity="0.28"/>
+            <rect x="72" y="110" width="12" height="140" fill="#8B6230" opacity="0.65"/>
+            <ellipse cx="78" cy="98" rx="50" ry="22" fill="#5A8A30" opacity="0.65"/>
+            <ellipse cx="78" cy="84" rx="34" ry="15" fill="#6AAA38" opacity="0.5"/>
+            <rect x="118" y="80" width="8" height="60" fill="#C48230" opacity="0.6"/>
+            <rect x="121" y="46" width="6" height="38" fill="#C48230" opacity="0.6"/>
+            <ellipse cx="124" cy="43" rx="8" ry="7" fill="#C48230" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <span class="hc-region">Африка · Кения</span>
+          <div class="hc-name">Сафари</div>
+        </div>
+      </div>
+    </div>
+    <!-- Wide Iceland card -->
+    <div class="hero-card" style="min-height:130px;">
+      <div class="hc-bg bg-nordic"></div>
+      <div class="hc-art">
+        <svg viewBox="0 0 360 110" width="340" height="100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aur" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#00ffaa" stop-opacity="0.55"/>
+              <stop offset="50%"  stop-color="#8866ff" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#00aaff" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,45 Q60,20 120,40 Q180,60 240,30 Q300,10 360,36" fill="none" stroke="url(#aur)" stroke-width="4"/>
+          <path d="M0,60 Q80,38 160,55 Q240,72 360,50" fill="none" stroke="#8866ff" stroke-width="2.5" opacity="0.35"/>
+          <polygon points="0,90 45,65 90,75 135,55 185,68 235,48 280,62 330,50 360,55 360,110 0,110" fill="#0a1220"/>
+          <circle cx="295" cy="18" r="2"   fill="white" opacity="0.7"/>
+          <circle cx="60"  cy="14" r="1.5" fill="white" opacity="0.55"/>
+          <circle cx="175" cy="22" r="1"   fill="white" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="hc-overlay"></div>
+      <div class="hc-content">
+        <span class="hc-region">Европа · Исландия</span>
+        <div class="hc-name">Северное сияние</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-dot"></div>
+    <span>Листайте</span>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECTION 2 — DESTINATIONS
+     =================================================== -->
+<section id="destinations" aria-label="Направления">
+  <div class="sec-header">
+    <div>
+      <p class="eyebrow">Избранное</p>
+      <h2 class="sec-heading">Наши <em>направления</em></h2>
+    </div>
+    <a href="#contact" class="all-link">Все маршруты</a>
+  </div>
+
+  <div class="dest-bento">
+    <!-- 1 — Japan (tall, spans 2 rows) -->
+    <div class="dest-tile reveal">
+      <div class="tile-bg tbg-1">
+        <svg viewBox="0 0 400 560" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+             style="position:absolute;inset:0;opacity:0.42;" aria-hidden="true">
+          <defs>
+            <radialGradient id="fj2" cx="50%" cy="40%" r="45%">
+              <stop offset="0%" stop-color="white" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#aaccee" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="340" cy="80" r="52" fill="#4F8EF7" opacity="0.18"/>
+          <polygon points="200,60 310,220 90,220" fill="url(#fj2)" opacity="0.7"/>
+          <polygon points="200,60 255,155 145,155" fill="white" opacity="0.5"/>
+          <rect x="110" y="300" width="12" height="220" fill="#4F8EF7" opacity="0.48"/>
+          <rect x="278" y="300" width="12" height="220" fill="#4F8EF7" opacity="0.48"/>
+          <rect x="95"  y="278" width="210" height="18" rx="3" fill="#4F8EF7" opacity="0.48"/>
+          <rect x="108" y="255" width="184" height="14" rx="2" fill="#4F8EF7" opacity="0.38"/>
+          <circle cx="100" cy="290" r="30" fill="#e87a9a" opacity="0.38"/>
+          <circle cx="300" cy="285" r="22" fill="#e87a9a" opacity="0.28"/>
+        </svg>
+      </div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-hot">Хит сезона</div>
+      <div class="tile-content">
+        <span class="tile-region">Азия · Япония</span>
+        <h3 class="tile-name">Киото &amp; Токио</h3>
+        <div class="tile-meta">
+          <span>14 дней</span>
+          <span class="tile-dot" aria-hidden="true"></span>
+          <span class="tile-price">от $3 200</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 — Africa (wide) -->
+    <div class="dest-tile reveal d1">
+      <div class="tile-bg tbg-2">
+        <svg viewBox="0 0 640 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+             style="position:absolute;inset:0;opacity:0.42;" aria-hidden="true">
+          <circle cx="520" cy="60" r="55" fill="#E8A020" opacity="0.22"/>
+          <rect x="120" y="120" width="14" height="130" fill="#8B6230" opacity="0.65"/>
+          <ellipse cx="127" cy="108" rx="55" ry="24" fill="#5A8A30" opacity="0.6"/>
+          <rect x="300" y="140" width="10" height="110" fill="#8B6230" opacity="0.55"/>
+          <ellipse cx="305" cy="130" rx="38" ry="17" fill="#5A8A30" opacity="0.5"/>
+          <rect x="450" y="90" width="10" height="80" fill="#C48230" opacity="0.58"/>
+          <rect x="454" y="52" width="7" height="42" fill="#C48230" opacity="0.58"/>
+          <ellipse cx="457" cy="48" rx="10" ry="9" fill="#C48230" opacity="0.58"/>
+          <ellipse cx="210" cy="210" rx="44" ry="30" fill="#3a2a1a" opacity="0.48"/>
+          <rect x="0" y="228" width="640" height="52" fill="#1a0d05" opacity="0.38"/>
+        </svg>
+      </div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-top">Популярно</div>
+      <div class="tile-content">
+        <span class="tile-region">Африка · Кения</span>
+        <h3 class="tile-name">Масаи-Мара Сафари</h3>
+        <div class="tile-meta">
+          <span>10 дней</span>
+          <span class="tile-dot" aria-hidden="true"></span>
+          <span class="tile-price">от $4 800</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 — Greece -->
+    <div class="dest-tile reveal d2">
+      <div class="tile-bg tbg-3">
+        <svg viewBox="0 0 240 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+             style="position:absolute;inset:0;opacity:0.44;" aria-hidden="true">
+          <rect x="0" y="165" width="240" height="115" fill="#1a3a6a" opacity="0.48"/>
+          <rect x="20" y="92" width="50" height="88" rx="4" fill="white" opacity="0.72"/>
+          <rect x="65" y="72" width="42" height="108" rx="4" fill="white" opacity="0.62"/>
+          <rect x="102" y="82" width="38" height="98" rx="4" fill="white" opacity="0.68"/>
+          <ellipse cx="43"  cy="92" rx="22" ry="12" fill="#4a90e2" opacity="0.78"/>
+          <ellipse cx="84"  cy="72" rx="18" ry="10" fill="#4a90e2" opacity="0.72"/>
+          <rect x="165" y="82" width="10" height="78" fill="white" opacity="0.48"/>
+          <circle cx="170" cy="80" r="13" fill="none" stroke="white" stroke-width="2.5" opacity="0.48"/>
+          <line x1="163" y1="73" x2="177" y2="87" stroke="white" stroke-width="2" opacity="0.38"/>
+          <line x1="177" y1="73" x2="163" y2="87" stroke="white" stroke-width="2" opacity="0.38"/>
+        </svg>
+      </div>
+      <div class="tile-ov"></div>
+      <div class="tile-content">
+        <span class="tile-region">Европа · Греция</span>
+        <h3 class="tile-name">Санторини</h3>
+        <div class="tile-meta">
+          <span>8 дней</span>
+          <span class="tile-dot" aria-hidden="true"></span>
+          <span class="tile-price">от $2 100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 — Iceland -->
+    <div class="dest-tile reveal d3">
+      <div class="tile-bg tbg-4">
+        <svg viewBox="0 0 320 280" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+             style="position:absolute;inset:0;opacity:0.44;" aria-hidden="true">
+          <defs>
+            <linearGradient id="aur2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#00ffaa" stop-opacity="0.6"/>
+              <stop offset="50%"  stop-color="#8866ff" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#00aaff" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,78 Q80,40 160,68 Q240,96 320,54" fill="none" stroke="url(#aur2)" stroke-width="5"/>
+          <path d="M0,98 Q100,68 200,88 Q268,108 320,78" fill="none" stroke="#8866ff" stroke-width="3" opacity="0.38"/>
+          <polygon points="0,198 45,148 90,162 138,134 188,152 238,124 278,142 320,128 320,280 0,280" fill="#0a1520"/>
+          <circle cx="258" cy="30" r="2.5" fill="white" opacity="0.68"/>
+          <circle cx="78"  cy="20" r="2"   fill="white" opacity="0.52"/>
+          <circle cx="178" cy="34" r="1.5" fill="white" opacity="0.58"/>
+        </svg>
+      </div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-new">Новинка</div>
+      <div class="tile-content">
+        <span class="tile-region">Европа · Исландия</span>
+        <h3 class="tile-name">Северное сияние</h3>
+        <div class="tile-meta">
+          <span>7 дней</span>
+          <span class="tile-dot" aria-hidden="true"></span>
+          <span class="tile-price">от $2 900</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECTION 3 — ABOUT
+     =================================================== -->
+<section id="about" aria-label="О нас">
+  <div class="about-glow" aria-hidden="true"></div>
+  <div class="about-inner">
+
+    <!-- Metrics -->
+    <div class="about-metrics reveal">
+      <div class="metric-cell">
+        <div class="metric-num">12<sup>+</sup></div>
+        <div class="metric-label">Лет на рынке</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">68</div>
+        <div class="metric-label">Стран мира</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">4<sup>k</sup></div>
+        <div class="metric-label">Путешественников</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">99<sup>%</sup></div>
+        <div class="metric-label">Довольных клиентов</div>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="about-text reveal d2">
+      <p class="eyebrow">Кто мы</p>
+      <h2 class="about-heading">Искусство <em>открывать</em> мир</h2>
+      <p class="about-lead">
+        Мы не просто планируем маршруты — мы создаём моменты, которые становятся частью вашей жизни. Каждое путешествие рождается из разговора: мы слушаем ваши мечты и воплощаем их в реальность.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-name">Персональный подход</span>
+          <span class="pillar-idx">01</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-name">Редкие маршруты</span>
+          <span class="pillar-idx">02</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-name">Поддержка 24&thinsp;/&thinsp;7</span>
+          <span class="pillar-idx">03</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-name">Ответственный туризм</span>
+          <span class="pillar-idx">04</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECTION 4 — SERVICES
+     =================================================== -->
+<section id="services" aria-label="Услуги">
+  <div class="sec-header">
+    <div>
+      <p class="eyebrow">Что мы предлагаем</p>
+      <h2 class="sec-heading">Наши <em>услуги</em></h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">01</div>
+      <h3 class="svc-name">Индивидуальные туры</h3>
+      <p class="svc-desc">Маршрут, созданный лично для вас — с учётом интересов, бюджета и ритма жизни. Никаких шаблонных туров.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+
+    <div class="svc-card reveal d1">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">02</div>
+      <h3 class="svc-name">Экспедиции</h3>
+      <p class="svc-desc">Антарктида, Амазония, Гималаи — для тех, кто хочет большего. Маршруты в самые труднодоступные уголки планеты.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+
+    <div class="svc-card reveal d2">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">03</div>
+      <h3 class="svc-name">Медовый месяц</h3>
+      <p class="svc-desc">Романтические маршруты для двоих. Мальдивы, Тоскана, Бали — мы создаём незабываемые начала совместной жизни.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+
+    <div class="svc-card reveal d3">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">04</div>
+      <h3 class="svc-name">Корпоративные поездки</h3>
+      <p class="svc-desc">Team-building, конференции, инсентив-туры. Организуем групповые путешествия, которые объединяют команды.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+
+    <div class="svc-card reveal d4">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8"/><path d="M12 17v4"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">05</div>
+      <h3 class="svc-name">Трансфер и визы</h3>
+      <p class="svc-desc">Полное сопровождение: от оформления документов до встречи в аэропорту. Вы только наслаждаетесь поездкой.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+
+    <div class="svc-card reveal d5">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="svc-num" aria-hidden="true">06</div>
+      <h3 class="svc-name">VIP-сервис</h3>
+      <p class="svc-desc">Частные яхты, суперкары, закрытые рестораны — для тех, кто привык к лучшему. Без компромиссов.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECTION 5 — TESTIMONIALS
+     =================================================== -->
+<section id="testimonials" aria-label="Отзывы">
+  <div class="testi-layout">
+    <!-- Left intro -->
+    <div class="testi-intro reveal">
+      <p class="eyebrow">Отзывы</p>
+      <h2 class="sec-heading">Что говорят наши <em>путешественники</em></h2>
+      <p>За 12 лет работы мы помогли тысячам людей открыть мир заново. Вот что они говорят о своих путешествиях с нами.</p>
+      <div class="rating-row">
+        <span class="stars-big" aria-label="5 звёзд">★★★★★</span>
+        <span>4.98 из 5 — 840+ отзывов</span>
+      </div>
+    </div>
+
+    <!-- Right cards -->
+    <div class="testi-cards">
+      <article class="testi-card reveal d1">
+        <span class="q-mark" aria-hidden="true">"</span>
+        <p class="testi-body">Поездка в Патагонию оказалась именно тем, о чём я мечтала десять лет. Horizonte придумали маршрут, который удивлял каждый день — каждый, без исключения.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-blue" aria-hidden="true">А</div>
+          <div>
+            <div class="testi-name">Анна Петрова</div>
+            <div class="testi-trip">Патагония · 18 дней</div>
+          </div>
+          <div class="tc-stars" aria-label="5 звёзд">★★★★★</div>
+        </div>
+      </article>
+
+      <article class="testi-card featured reveal d2">
+        <span class="q-mark" aria-hidden="true">"</span>
+        <p class="testi-body">Организовали наш медовый месяц на Мальдивах идеально. Каждая деталь была продумана — от трансфера на гидроплане до ужина прямо на пляже.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-teal" aria-hidden="true">М</div>
+          <div>
+            <div class="testi-name">Михаил и Соня</div>
+            <div class="testi-trip">Мальдивы · 12 дней</div>
+          </div>
+          <div class="tc-stars" aria-label="5 звёзд">★★★★★</div>
+        </div>
+      </article>
+
+      <article class="testi-card reveal d3">
+        <span class="q-mark" aria-hidden="true">"</span>
+        <p class="testi-body">Не ожидал, что Исландия так сильно изменит моё восприятие мира. Северное сияние, горячие источники, тишина ледников. Невозможно забыть.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-amber" aria-hidden="true">Д</div>
+          <div>
+            <div class="testi-name">Дмитрий Ким</div>
+            <div class="testi-trip">Исландия · 8 дней</div>
+          </div>
+          <div class="tc-stars" aria-label="5 звёзд">★★★★★</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================
+     SECTION 6 — CTA / CONTACT
+     =================================================== -->
+<section id="contact" aria-label="Контакты">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="contact-inner">
+    <p class="eyebrow-center">Начните сегодня</p>
+    <h2 class="cta-heading">Ваше <em>следующее</em> путешествие</h2>
+    <p class="cta-sub">Оставьте email — и наш менеджер свяжется с вами в течение 24 часов, чтобы обсудить вашу мечту и предложить персональный маршрут.</p>
+
+    <div class="cta-form" id="ctaForm">
+      <input
+        type="email"
+        id="ctaEmail"
+        name="email"
+        autocomplete="email"
+        class="cta-input"
+        placeholder="Ваш электронный адрес"
+        aria-label="Электронный адрес"
+        required
+      >
+      <button type="button" class="cta-btn" id="ctaBtn" onclick="handleSubmit()">
+        Написать нам
+      </button>
+    </div>
+    <p class="cta-success" id="ctaSuccess">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+    <p class="cta-note">Без спама. Только о путешествиях.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#hero" class="footer-logo">HORIZ<span>O</span>NTE</a>
+  <ul class="footer-nav" role="list">
+    <li><a href="#destinations">Направления</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#testimonials">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Horizonte</span>
+</footer>
+
+<script>
+/* -------------------------------------------------
+   Navbar: style on scroll
+------------------------------------------------- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function () {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* -------------------------------------------------
+   Scroll-reveal via IntersectionObserver
+------------------------------------------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target); // fire once only
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(function (el) { revealObs.observe(el); });
+
+/* -------------------------------------------------
+   CTA form — email validation + feedback
+------------------------------------------------- */
+function handleSubmit() {
+  var input   = document.getElementById('ctaEmail');
+  var btn     = document.getElementById('ctaBtn');
+  var form    = document.getElementById('ctaForm');
+  var success = document.getElementById('ctaSuccess');
+
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Reset border
+  input.style.borderColor = '';
+
+  if (!emailRe.test(input.value.trim())) {
+    input.style.borderColor = '#E05260';
+    input.focus();
+    return;
+  }
+
+  // Success state
+  btn.disabled    = true;
+  btn.textContent = 'Отправлено ✓';
+  btn.style.background = '#0FA37F';
+  form.style.display   = 'none';
+  success.style.display = 'block';
+  input.value = '';
+}
+</script>
+</body>
+</html>
